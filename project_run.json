@@ -1,0 +1,102 @@
+{
+  "project": {
+    "name": "photo-upload-system",
+    "description": "照片上传下载系统",
+    "version": "1.0.0",
+    "path": "/data/workspace/test-1027-test"
+  },
+  "build": {
+    "command": "mvn clean package",
+    "output": "target/photo-upload-system.jar"
+  },
+  "run": {
+    "start_command": "mvn spring-boot:run",
+    "alternative_command": "java -jar target/photo-upload-system.jar",
+    "port": 8080,
+    "wait_time": 30
+  },
+  "api": {
+    "base_url": "http://localhost:8080",
+    "endpoints": {
+      "health": "/api/photos/health",
+      "upload": {
+        "path": "/api/photos/upload",
+        "method": "POST",
+        "content_type": "multipart/form-data",
+        "description": "单文件上传接口"
+      },
+      "upload_batch": {
+        "path": "/api/photos/upload/batch",
+        "method": "POST",
+        "content_type": "multipart/form-data",
+        "description": "批量文件上传接口"
+      },
+      "download": {
+        "path": "/api/photos/{filename}",
+        "method": "GET",
+        "description": "文件下载接口"
+      },
+      "preview": {
+        "path": "/api/photos/preview/{filename}",
+        "method": "GET",
+        "description": "文件预览接口"
+      },
+      "list": {
+        "path": "/api/photos",
+        "method": "GET",
+        "query_params": {
+          "page": "页码(可选,默认1)",
+          "size": "每页数量(可选,默认20)"
+        },
+        "description": "文件列表接口"
+      },
+      "delete": {
+        "path": "/api/photos/{filename}",
+        "method": "DELETE",
+        "description": "文件删除接口"
+      }
+    }
+  },
+  "test": {
+    "command": "mvn test",
+    "integration_test": "mvn verify"
+  },
+  "environment": {
+    "java_version": "17",
+    "maven_version": "3.8+",
+    "spring_boot_version": "3.2.0"
+  },
+  "storage": {
+    "upload_path": "./uploads",
+    "max_file_size": "10MB",
+    "allowed_types": ["jpg", "jpeg", "png", "gif", "bmp", "webp"]
+  },
+  "verification": {
+    "steps": [
+      {
+        "step": 1,
+        "action": "启动应用",
+        "command": "mvn spring-boot:run",
+        "expected": "应用成功启动,监听8080端口"
+      },
+      {
+        "step": 2,
+        "action": "健康检查",
+        "command": "curl http://localhost:8080/api/photos/health",
+        "expected": "{\"success\":true,\"message\":\"服务运行正常\",\"data\":\"OK\"}"
+      },
+      {
+        "step": 3,
+        "action": "测试文件上传",
+        "command": "curl -X POST http://localhost:8080/api/photos/upload -F \"file=@test.jpg\"",
+        "expected": "返回上传成功响应,包含文件信息"
+      },
+      {
+        "step": 4,
+        "action": "测试文件列表",
+        "command": "curl http://localhost:8080/api/photos?page=1&size=20",
+        "expected": "返回文件列表"
+      }
+    ]
+  }
+}

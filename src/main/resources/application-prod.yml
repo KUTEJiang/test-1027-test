@@ -1,0 +1,16 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+file:
+  upload:
+    path: /data/uploads
+  security:
+    enable-referer-check: true
+    allowed-origins: "https://yourdomain.com"
+
+logging:
+  level:
+    com.photo.system: INFO
