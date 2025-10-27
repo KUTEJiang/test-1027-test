@@ -27,3 +27,9 @@ logging:
     com.photo.system: DEBUG
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+todo:
+  max-title-length: 100
+  max-description-length: 500
+  default-page-size: 10
+  max-page-size: 100
