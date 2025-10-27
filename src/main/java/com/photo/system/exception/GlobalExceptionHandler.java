@@ -129,6 +129,42 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     }
     
     /**
+     * 处理待办未找到异常
+     */
+    @ExceptionHandler(TodoNotFoundException.class)
+    public ResponseEntity<ApiResponse<Object>> handleTodoNotFoundException(
+            TodoNotFoundException ex, HttpServletRequest request) {
+        
+        log.warn("待办未找到: {}", ex.getMessage());
+        
+        ApiResponse<Object> response = ApiResponse.error(
+            ex.getMessage(),
+            "TODO_NOT_FOUND",
+            request.getRequestURI()
+        );
+        
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+    }
+    
+    /**
+     * 处理无效待办异常
+     */
+    @ExceptionHandler(InvalidTodoException.class)
+    public ResponseEntity<ApiResponse<Object>> handleInvalidTodoException(
+            InvalidTodoException ex, HttpServletRequest request) {
+        
+        log.warn("无效待办数据: {}", ex.getMessage());
+        
+        ApiResponse<Object> response = ApiResponse.error(
+            ex.getMessage(),
+            "INVALID_TODO",
+            request.getRequestURI()
+        );
+        
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+    }
+    
+    /**
      * 处理其他未知异常
      */
     @ExceptionHandler(Exception.class)
